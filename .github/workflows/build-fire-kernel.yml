@@ -7,7 +7,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Download our patched sources from Release (tag: SOURCES)
+      - name: Download our patched sources from Release
+
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
