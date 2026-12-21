@@ -30,7 +30,7 @@ jobs:
         run: |
           chmod +x build.sh
           mkdir -p /home/runner/.cache/android-kernel-toolchains
-          bash -x ./build.sh fire
+          bash -x ./build.sh fire -a
 
       - name: Upload AnyKernel3 zip (ready to flash)
         uses: actions/upload-artifact@v4
