@@ -29,8 +29,7 @@ jobs:
       - name: "Build (fire, auto: deps + clang + AnyKernel3)"
         run: |
           chmod +x build.sh
-          head -60 build.sh
-          bash -x build.sh fire -A -a -j 2
+          bash -x ./build.sh fire
 
       - name: Upload AnyKernel3 zip (ready to flash)
         uses: actions/upload-artifact@v4
