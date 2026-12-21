@@ -29,6 +29,7 @@ jobs:
       - name: "Build (fire, auto: deps + clang + AnyKernel3)"
         run: |
           chmod +x build.sh
+          mkdir -p /home/runner/.cache/android-kernel-toolchains
           bash -x ./build.sh fire
 
       - name: Upload AnyKernel3 zip (ready to flash)
