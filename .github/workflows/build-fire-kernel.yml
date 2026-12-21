@@ -43,15 +43,25 @@ jobs:
           chmod +x build.sh
           mkdir -p /home/runner/.cache/android-kernel-toolchains
           set -o pipefail
-          if bash -x ./build.sh fire 2>&1 | tee /tmp/build.log; then
-            echo "BUILD OK"
-          else
-            echo "===== BUILD FAILED: errors below ====="
-            grep -n -i "error:" /tmp/build.log | head -40
-            echo "===== last 60 lines ====="
-            tail -60 /tmp/build.log
+          bash -x ./build.sh fire 2>&1 | tee /tmp/build.log || BUILD_FAILED=1
+          if [ -n "${BUILD_FAILED:-}" ]; then
+            echo "===== BUILD FAILED ====="
+            echo "log lines: $(wc -l < /tmp/build.log)"
+            echo "===== error lines ====="
+            grep -n -i "error" /tmp/build.log | head -40 || true
+            echo "===== last 100 lines ====="
+            tail -100 /tmp/build.log || true
+            cp /tmp/build.log "$GITHUB_WORKSPACE/build.log"
             exit 1
           fi
+
+      - name: Upload build log (always, для разбора ошибок)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
 
       - name: Upload AnyKernel3 zip (ready to flash)
         uses: actions/upload-artifact@v4
