@@ -8,7 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download our patched sources from Release
-
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -27,7 +26,7 @@ jobs:
           rm -f MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip
           ls -l build.sh Makefile
 
-           - name: "Build (fire, auto: deps + clang + AnyKernel3)"
+      - name: "Build (fire, auto: deps + clang + AnyKernel3)"
         run: |
           chmod +x build.sh
           head -60 build.sh
