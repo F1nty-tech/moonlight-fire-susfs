@@ -36,7 +36,7 @@ jobs:
           sudo install -m 644 /tmp/mkdtboimg.py /usr/local/lib/mkdtboimg.py
           printf '#!/bin/sh\nexec python3 /usr/local/lib/mkdtboimg.py "$@"\n' | sudo tee /usr/local/bin/mkdtboimg > /dev/null
           sudo chmod +x /usr/local/bin/mkdtboimg
-          mkdtboimg version
+          mkdtboimg help
 
       - name: "Build (fire, auto: deps + clang + AnyKernel3)"
         run: |
