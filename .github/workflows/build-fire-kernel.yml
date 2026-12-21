@@ -29,7 +29,7 @@ jobs:
       - name: Install build dependencies (ccache + mkdtboimg)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ccache zip gzip make curl tar git bc bison flex libssl-dev
+          sudo apt-get install -y ccache zip gzip make curl tar git bc bison flex libssl-dev libelf-dev
           curl -fsSL "https://android.googlesource.com/platform/system/libufdt/+/refs/heads/main/utils/src/mkdtboimg.py?format=TEXT" | base64 -d > /tmp/mkdtboimg.py
           head -1 /tmp/mkdtboimg.py
           grep -q "python" /tmp/mkdtboimg.py || { echo "mkdtboimg.py downloaded wrong content"; exit 1; }
@@ -42,7 +42,16 @@ jobs:
         run: |
           chmod +x build.sh
           mkdir -p /home/runner/.cache/android-kernel-toolchains
-          bash -x ./build.sh fire
+          set -o pipefail
+          if bash -x ./build.sh fire 2>&1 | tee /tmp/build.log; then
+            echo "BUILD OK"
+          else
+            echo "===== BUILD FAILED: errors below ====="
+            grep -n -i "error:" /tmp/build.log | head -40
+            echo "===== last 60 lines ====="
+            tail -60 /tmp/build.log
+            exit 1
+          fi
 
       - name: Upload AnyKernel3 zip (ready to flash)
         uses: actions/upload-artifact@v4
@@ -57,5 +66,3 @@ jobs:
           name: fire-ksu-susfs-extra
           path: dist/**
           if-no-files-found: ignore
-
-
