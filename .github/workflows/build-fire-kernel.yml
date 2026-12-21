@@ -27,11 +27,11 @@ jobs:
           rm -f MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip
           ls -l build.sh Makefile
 
-      - name: "Build (fire, auto: deps + clang + AnyKernel3)"
-
+           - name: "Build (fire, auto: deps + clang + AnyKernel3)"
         run: |
           chmod +x build.sh
-          ./build.sh fire -A -a -j 2
+          head -60 build.sh
+          bash -x build.sh fire -A -a -j 2
 
       - name: Upload AnyKernel3 zip (ready to flash)
         uses: actions/upload-artifact@v4
