@@ -26,6 +26,14 @@ jobs:
           rm -f MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip
           ls -l build.sh Makefile
 
+      - name: Fix KSU+susfs integration (non-GKI): declare susfs_is_log_enabled
+        run: |
+          H=include/linux/susfs.h
+          if ! grep -q "extern bool susfs_is_log_enabled;" "$H"; then
+            sed -i 's|void susfs_set_log(bool enabled);|void susfs_set_log(bool enabled);\nextern bool susfs_is_log_enabled;|' "$H"
+          fi
+          grep -n "susfs_is_log_enabled" "$H"
+
       - name: Install build dependencies (ccache + mkdtboimg)
         run: |
           sudo apt-get update
