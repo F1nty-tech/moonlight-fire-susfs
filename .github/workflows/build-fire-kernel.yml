@@ -15,7 +15,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --pattern "MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip" \
             --dir .
-          echo "51ffb05d85fc07894d1dc891d8b6ea3d  MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip" | md5sum -c -
+          echo "c3f0f4aae5cb4ab784c9e39724b720c0  MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip" | md5sum -c -
 
       - name: Unpack sources to repo root
         run: |
@@ -43,7 +43,7 @@ jobs:
           chmod +x build.sh
           mkdir -p /home/runner/.cache/android-kernel-toolchains
           set -o pipefail
-          bash -x ./build.sh fire 2>&1 | tee /tmp/build.log || BUILD_FAILED=1
+          bash -x ./build.sh fire -A -a -j 2 2>&1 | tee /tmp/build.log || BUILD_FAILED=1
           if [ -n "${BUILD_FAILED:-}" ]; then
             echo "===== BUILD FAILED ====="
             echo "log lines: $(wc -l < /tmp/build.log)"
