@@ -34,6 +34,12 @@ jobs:
           fi
           grep -n "susfs_is_log_enabled" "$H"
 
+          M=scripts/Makefile.lib
+          if ! grep -qF 'I$(srctree)/include' "$M"; then
+            sed -i 's|-I\$(objtree)/include/|-I\$(srctree)/include/ -I\$(objtree)/include/|' "$M"
+          fi
+          grep -n "dtc_cpp_flags" "$M" | head -2
+
       - name: Install build dependencies (ccache + mkdtboimg)
         run: |
           sudo apt-get update
