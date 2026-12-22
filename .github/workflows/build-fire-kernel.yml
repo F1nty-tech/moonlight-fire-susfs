@@ -26,7 +26,7 @@ jobs:
           rm -f MoonLightKernel_xiaomi_heat_fire-main-SUSFS.patched.zip
           ls -l build.sh Makefile
 
-      - name: Fix KSU+susfs integration (non-GKI): declare susfs_is_log_enabled
+      - name: "Fix KSU+susfs integration (non-GKI) - declare susfs_is_log_enabled"
         run: |
           H=include/linux/susfs.h
           if ! grep -q "extern bool susfs_is_log_enabled;" "$H"; then
